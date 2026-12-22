@@ -1,0 +1,714 @@
+@font-face {
+  font-family: "Overpass";
+  src: url("../fonts/overpass-latin.woff2");
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "Ubuntu";
+  src: url("../fonts/ubuntu-400.woff2");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Ubuntu";
+  src: url("../fonts/ubuntu-500.woff2");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Ubuntu";
+  src: url("../fonts/ubuntu-700.woff2");
+  font-weight: 700;
+}
+
+:root {
+  --white: hsl(0, 0%, 100%);
+  --red-light: hsl(355, 100%, 74%);
+  --red: hsl(356, 100%, 66%);
+  --red-dark: hsl(353, 100%, 62%);
+  --orange: hsl(13, 100%, 72%);
+  --blue: hsl(208, 49%, 24%);
+  --purple: hsl(237, 23%, 31%);
+  --purple-dark: hsl(237, 17%, 21%);
+  --gray-light: hsl(240, 10%, 94%);
+  --gray: hsl(207, 13%, 34%);
+  --gray-dark: hsl(240, 10%, 16%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.page {
+  background-color: var(--white);
+  color: var(--gray);
+  font-family: "Overpass", sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page--menu-open {
+  overflow: hidden;
+}
+
+.intro {
+  min-height: 600px;
+  border-bottom-left-radius: 100px;
+  background-image: url("../images/bg-pattern-intro-mobile.svg"),
+    linear-gradient(150deg, var(--orange), var(--red-dark));
+  background-repeat: no-repeat;
+  background-position: -336px -244px, 0 0;
+  color: var(--white);
+  text-align: center;
+}
+
+.top-bar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 56px 24px 0;
+}
+
+.top-bar__logo-image {
+  width: 83px;
+}
+
+.top-bar__burger {
+  padding: 4px;
+  line-height: 0;
+}
+
+.menu-panel {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  top: 125px;
+  left: 24px;
+  right: 24px;
+  padding: 30px 24px 32px;
+  border-radius: 5px;
+  background-color: var(--white);
+  box-shadow: 0 20px 40px hsla(0, 0%, 0%, 0.2);
+  color: var(--blue);
+}
+
+.menu-panel--open {
+  display: block;
+}
+
+.main-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.main-nav__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.main-nav__toggle:hover {
+  text-decoration: underline;
+}
+
+.main-nav__group--open .main-nav__toggle {
+  color: var(--gray);
+}
+
+.main-nav__arrow {
+  width: 10px;
+}
+
+.main-nav__arrow--light {
+  display: none;
+}
+
+.main-nav__group--open .main-nav__arrow {
+  transform: rotate(180deg);
+}
+
+.submenu {
+  display: none;
+  margin-top: 17px;
+  padding: 15px 16px;
+  border-radius: 5px;
+  background-color: var(--gray-light);
+  color: var(--gray);
+  font-weight: 400;
+}
+
+.main-nav__group--open .submenu {
+  display: block;
+}
+
+.submenu__link {
+  display: block;
+  padding: 6px 0;
+}
+
+.submenu__link:hover {
+  text-decoration: underline;
+}
+
+.account-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+  padding-top: 30px;
+  border-top: 1px solid var(--gray-light);
+}
+
+.account-links__login {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.account-links__login:hover {
+  text-decoration: underline;
+}
+
+.account-links__sign-up {
+  min-width: 138px;
+  padding: 12px 24px;
+  border-radius: 100px;
+  background: linear-gradient(to right, var(--orange), var(--red-dark));
+  color: var(--white);
+  font-family: "Ubuntu", sans-serif;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.account-links__sign-up:hover {
+  background: var(--red-light);
+}
+
+.intro__body {
+  padding: 109px 24px 64px;
+}
+
+.intro__title {
+  max-width: 304px;
+  margin: 0 auto;
+  font-size: 33px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.intro__text {
+  max-width: 304px;
+  margin: 12px auto 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.intro__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 44px;
+}
+
+.intro__button {
+  min-width: 137px;
+  padding: 11px 16px;
+  border: 1px solid var(--white);
+  border-radius: 100px;
+  font-family: "Ubuntu", sans-serif;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.intro__button--filled {
+  background-color: var(--white);
+  color: var(--red);
+}
+
+.intro__button--filled:hover {
+  border-color: var(--red-light);
+  background-color: var(--red-light);
+  color: var(--white);
+}
+
+.intro__button--outline:hover {
+  background-color: var(--white);
+  color: var(--red-light);
+}
+
+.features {
+  overflow: hidden;
+  padding: 104px 0 96px;
+  text-align: center;
+}
+
+.features__title {
+  position: relative;
+  padding: 0 24px;
+  color: var(--blue);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.feature-row {
+  margin-top: 44px;
+}
+
+.feature-row--laptop {
+  margin-top: 58px;
+}
+
+.feature-row__picture {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 43px;
+}
+
+.feature-row__image {
+  flex-shrink: 0;
+  max-width: none;
+}
+
+.feature-row__image--editor {
+  width: 120%;
+  max-width: 406px;
+}
+
+.feature-row__image--laptop {
+  width: 150%;
+  max-width: 498px;
+}
+
+.feature-row__texts {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.feature-text__title {
+  max-width: 248px;
+  margin: 0 auto;
+  color: var(--blue);
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.feature-text__body {
+  margin-top: 24px;
+  letter-spacing: 0.5px;
+}
+
+.infrastructure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 261px;
+  padding-bottom: 112px;
+  border-top-right-radius: 100px;
+  border-bottom-left-radius: 100px;
+  background-image: url("../images/bg-pattern-circles.svg"),
+    linear-gradient(160deg, var(--purple-dark), var(--purple));
+  background-repeat: no-repeat;
+  background-position: -111px -241px, 0 0;
+  background-size: 598px, auto;
+  color: var(--white);
+}
+
+.infrastructure__image {
+  width: 384px;
+  max-width: 100%;
+  margin-top: -186px;
+}
+
+.infrastructure__texts {
+  max-width: 400px;
+  padding: 0 28px;
+}
+
+.infrastructure__title {
+  margin-top: 9px;
+  font-size: 37px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.infrastructure__body {
+  margin-top: 18px;
+  letter-spacing: 0.5px;
+}
+
+.site-footer {
+  padding: 75px 24px 74px;
+  border-top-right-radius: 100px;
+  background-color: var(--gray-dark);
+  color: var(--white);
+  text-align: center;
+}
+
+.site-footer__logo {
+  width: 101px;
+  margin: 0 auto;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 43px;
+  margin-top: 76px;
+}
+
+.footer-column__title {
+  font-family: "Ubuntu", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.footer-column__list {
+  margin-top: 23px;
+}
+
+.footer-column__link {
+  display: block;
+  padding: 4px 0;
+  color: hsla(0, 0%, 100%, 0.75);
+  font-family: "Ubuntu", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.footer-column__link:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+@media (min-width: 1024px) {
+  .page {
+    background-color: hsl(0, 0%, 98%);
+  }
+
+  .page--menu-open {
+    overflow: visible;
+  }
+
+  .intro {
+    background-image: url("../images/bg-pattern-intro-desktop.svg"),
+      linear-gradient(114deg, var(--orange), var(--red-dark));
+    background-position: -439px -1342px, 0 0;
+  }
+
+  .top-bar {
+    justify-content: flex-start;
+    max-width: 1158px;
+    margin: 0 auto;
+    padding: 60px 24px 0;
+  }
+
+  .top-bar__logo-image {
+    width: 101px;
+  }
+
+  .top-bar__burger {
+    display: none;
+  }
+
+  .menu-panel {
+    display: flex;
+    position: static;
+    flex: 1;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--white);
+  }
+
+  .main-nav {
+    margin: 4px 0 0 64px;
+  }
+
+  .main-nav__list {
+    flex-direction: row;
+    gap: 32px;
+  }
+
+  .main-nav__group {
+    position: relative;
+  }
+
+  .main-nav__toggle {
+    color: hsla(0, 0%, 100%, 0.8);
+    font-family: "Ubuntu", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .main-nav__toggle:hover,
+  .main-nav__group--open .main-nav__toggle {
+    color: var(--white);
+  }
+
+  .main-nav__arrow--light {
+    display: block;
+  }
+
+  .main-nav__arrow--dark {
+    display: none;
+  }
+
+  .submenu {
+    position: absolute;
+    top: 100%;
+    left: -23px;
+    width: 168px;
+    margin-top: 20px;
+    padding: 24px 23px;
+    background-color: var(--white);
+    box-shadow: 0 20px 40px hsla(0, 0%, 0%, 0.2);
+    color: var(--gray-dark);
+    font-family: "Ubuntu", sans-serif;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .submenu__link {
+    line-height: 1.5;
+  }
+
+  .submenu__link:hover {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .account-links {
+    flex-direction: row;
+    gap: 30px;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .account-links__login {
+    color: hsla(0, 0%, 100%, 0.8);
+    font-family: "Ubuntu", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .account-links__sign-up {
+    min-width: 137px;
+    background: var(--white);
+    color: var(--red);
+  }
+
+  .account-links__sign-up:hover {
+    color: var(--white);
+  }
+
+  .intro__body {
+    padding-top: 128px;
+  }
+
+  .intro__title {
+    max-width: none;
+    font-size: 58px;
+    line-height: 1.2;
+  }
+
+  .intro__text {
+    max-width: none;
+    margin-top: 15px;
+    font-size: 20px;
+  }
+
+  .intro__buttons {
+    margin-top: 48px;
+  }
+
+  .features {
+    padding: 155px 0 124px;
+  }
+
+  .features__title {
+    font-size: 36px;
+  }
+
+  .feature-row {
+    display: flex;
+    align-items: center;
+    text-align: left;
+  }
+
+  .feature-row--editor {
+    flex-direction: row-reverse;
+    margin-top: -50px;
+  }
+
+  .feature-row--laptop {
+    margin-top: 116px;
+  }
+
+  .feature-row__picture {
+    width: 50%;
+    margin-bottom: 0;
+  }
+
+  .feature-row__picture--editor {
+    justify-content: flex-start;
+    padding-left: 50px;
+  }
+
+  .feature-row__picture--laptop {
+    justify-content: flex-end;
+    padding-right: 25px;
+  }
+
+  .feature-row__image--editor {
+    width: 64vw;
+    max-width: 925px;
+  }
+
+  .feature-row__image--laptop {
+    width: 67vw;
+    max-width: 974px;
+  }
+
+  .feature-row__texts {
+    gap: 72px;
+    width: 50%;
+    max-width: 588px;
+    margin: 0;
+  }
+
+  .feature-row__texts--editor {
+    padding: 32px 15px 0 33px;
+  }
+
+  .feature-row__texts--laptop {
+    padding: 8px 33px 0 15px;
+  }
+
+  .feature-text__title {
+    max-width: none;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .infrastructure {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 57px;
+    padding-bottom: 0;
+    background-image: url("../images/bg-pattern-circles.svg"),
+      linear-gradient(to right, var(--purple-dark), var(--purple));
+    background-position: -213px -511px, 0 0;
+    background-size: auto;
+    text-align: left;
+  }
+
+  .infrastructure__image {
+    width: 390px;
+    margin: -50px 0 -80px 90px;
+  }
+
+  .infrastructure__texts {
+    max-width: 588px;
+    padding: 12px 33px 0 15px;
+  }
+
+  .infrastructure__title {
+    margin-top: 0;
+  }
+
+  .site-footer {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 70px 32px;
+    text-align: left;
+  }
+
+  .site-footer__logo {
+    margin: 0 185px 0 0;
+  }
+
+  .site-footer__nav {
+    flex-direction: row;
+    gap: 0;
+    width: 855px;
+    margin-top: 5px;
+  }
+
+  .footer-column {
+    flex: 1;
+  }
+
+  .footer-column__title {
+    font-size: 15px;
+  }
+
+  .footer-column__list {
+    margin-top: 26px;
+  }
+
+  .footer-column__link {
+    padding: 6px 0;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .feature-row--editor {
+    margin-top: -130px;
+  }
+
+  .feature-row__picture--editor {
+    padding-left: 70px;
+  }
+
+  .infrastructure__image {
+    width: 550px;
+    margin: -70px 0 -110px 125px;
+  }
+}
